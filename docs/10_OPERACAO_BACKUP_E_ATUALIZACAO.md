@@ -79,7 +79,7 @@ Alertas usam o próprio sistema de notificações (e-mail com fila e reenvio). S
 | Semanal (automático) | Backup base; `restic check`; SMART curto; relatório de saúde por e-mail ao Proprietário |
 | Mensal (automático + leitura humana) | Teste automático de restauração; SMART longo; verificação de bateria; revisão dos alertas do mês; atualização de dependências pendentes |
 | Semestral (presencial) | Restauração completa em outra máquina pelo Administrador substituto; limpeza física, ventilação e pasta térmica; inspeção da bateria; revisão de usuários e papéis; teste de queda de energia |
-| Anual | Revisão do plano de resposta a incidentes; revisão do inventário de dados pessoais (Volume 06 §4.2); avaliação de troca de hardware (Volume 04 §11) |
+| Anual | Revisão do plano de resposta a incidentes; revisão do inventário de dados pessoais (Volume 06 §4.2); avaliação de troca de hardware (Volume 04 §11); conferir o fim do suporte do sistema do notebook-servidor e **planejar a migração** para um sistema da matriz (ADR-022) antes dele. Linux Mint 22: suporte até **abril de 2029** (linuxmint.com, conferido em 03/12/2026) |
 
 ## 7. Runbooks
 

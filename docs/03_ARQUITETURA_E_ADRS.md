@@ -49,7 +49,7 @@
 
 | Camada | Escolha | Justificativa | Licença |
 |---|---|---|---|
-| SO do servidor | Edição Avante: Debian 13 ou Ubuntu Server 24.04/26.04 LTS sem interface gráfica · Comercial: + Windows 11 Pro com suporte vigente | Leve para hardware antigo; suporte longo | — |
+| SO do servidor | Edição Avante: Debian 13 ou Ubuntu Server 24.04/26.04 LTS sem interface gráfica (exceção da ADR-022: a instalação da Avante usa o Linux Mint 22 (base Ubuntu 24.04) sem interface gráfica na inicialização, até a migração planejada (Volume 10 §6)) · Comercial: + Windows 11 Pro com suporte vigente | Leve para hardware antigo; suporte longo | — |
 | Banco | PostgreSQL 18 | Transações, constraints, `SKIP LOCKED`, `LISTEN/NOTIFY`, `timestamptz`; configurável para pouca memória | PostgreSQL |
 | Backend | Python 3.14 (3.13 como alternativa), FastAPI, SQLAlchemy 2 tipado, Alembic, Pydantic v2, psycopg 3 | Continuidade do MVP; ecossistema maduro | MIT/BSD |
 | Runtime | Python embutido no pacote (python-build-standalone) com dependências travadas | Independe do Python do sistema | MPL-2.0/PSF (análise registrada) |
@@ -114,7 +114,7 @@ Cada módulo do backend tem `router.py`, `schemas.py`, `service.py`, `repository
 **Contexto:** o notebook da Avante não atende aos requisitos do Windows 11 (processador anterior à 8ª geração Intel, provável ausência de TPM 2.0), e há um único desenvolvedor. Entregar instalador e operação nos dois sistemas desde a R1 dobraria o esforço sem benefício para a Avante.
 **Decisão:**
 - Serviços nativos, sem Docker em produção.
-- **R1–R3:** Linux (Debian 13 ou Ubuntu Server LTS, sem interface gráfica), que é a plataforma da Avante.
+- **R1–R3:** Linux (Debian 13 ou Ubuntu Server LTS, sem interface gráfica), que é a plataforma suportada; o notebook da Avante roda o Linux Mint 22 pela exceção da ADR-022.
 - **Desde a R0:** todo código específico de SO isolado na camada de plataforma (ADR-020), e testes unitários e de integração rodando também em Windows no CI. Assim a adaptação continua real, e não promessa.
 - **R4:** instalador `.msi`, serviços do Windows, firewall, energia e backup no Windows, homologados com a mesma bateria de testes do Linux.
 
@@ -234,6 +234,7 @@ Cada módulo do backend tem `router.py`, `schemas.py`, `service.py`, `repository
 ### ADR-022 — Política de versões de plataforma
 **Status:** Aceita em 24/11/2026
 **Decisão:** cada release fixa versões exatas, testadas juntas; só entram versões com suporte oficial por pelo menos 3 anos (hoje: PostgreSQL 18, Python 3.14, Debian 13, Ubuntu 24.04/26.04, Windows 11 25H2+); PostgreSQL 19 reavaliado na R0; `pg_upgrade` pelo `avante update` com backup e rollback; alerta quando algo sai do suporte.
+**Nota (03/12/2026, D-23):** na **instalação da Avante** (notebook-servidor), o **Linux Mint 22 (base Ubuntu 24.04 LTS)** é aceito, sem interface gráfica na inicialização e com as atualizações de segurança da origem Ubuntu `noble-security`. É uma exceção só dessa instalação: a matriz de suporte da versão comercial acima **não muda**, e o Mint não é oferecido a clientes. O suporte do Mint 22 vai até **abril de 2029** (fonte oficial: notas de versão em linuxmint.com, conferidas em 03/12/2026), abaixo dos 3 anos desta política; antes do fim, a instalação da Avante migra para um sistema da matriz (planejamento no calendário anual do Volume 10 §6).
 
 ### ADR-023 — Perfis de hardware e orçamento de recursos
 **Status:** Aceita em 24/11/2026

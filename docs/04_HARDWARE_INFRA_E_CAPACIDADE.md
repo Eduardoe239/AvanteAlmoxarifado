@@ -27,7 +27,7 @@ O servidor da Avante é um **notebook antigo**: memória **DDR3**, disco **rígi
 | TPM | Não exigido | Desejável | TPM 2.0 |
 | Rede | **Cabo** 100 Mbps, IP reservado no roteador | Cabo 1 Gbps | Cabo 1 Gbps |
 | Energia | Bateria funcional **ou** nobreak | Nobreak | Nobreak |
-| SO | Debian 13 ou Ubuntu Server 24.04/26.04 LTS **sem interface gráfica** | Idem | Idem ou Windows 11 Pro |
+| SO | Debian 13 ou Ubuntu Server 24.04/26.04 LTS **sem interface gráfica** (o notebook da Avante: Linux Mint 22 pela exceção da ADR-022) | Idem | Idem ou Windows 11 Pro |
 | Metas de desempenho (RNF-05) | p95 < 500 ms leitura · < 800 ms estoque · tempo real < 3 s | < 300 ms · < 500 ms · < 2 s | Iguais ao Recomendado |
 
 **Notebook real da Avante** (ficha em `docs/evidencias/R0/FICHA_NOTEBOOK_SERVIDOR.md`, D-22): tem **8 GB** de memória DDR3 e HD. O orçamento de memória dos serviços **continua o do Perfil Mínimo** (§4.1, 4 GB), porque o produto precisa funcionar nele; a memória extra é folga, não orçamento.

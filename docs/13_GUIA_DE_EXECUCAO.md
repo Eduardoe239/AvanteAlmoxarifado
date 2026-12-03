@@ -225,6 +225,13 @@ Nunca usar PASS por conveniência. Percentual de conclusão só com metodologia 
 
 **Medições no notebook depois que ele entra em produção** (D-22): só em janela de manutenção, com backup verificado (restauração testada) e em **banco separado** do banco de produção, com dados sintéticos. Nunca contra o banco de produção.
 
+**Acesso do Claude Code ao notebook por SSH** (D-23):
+- só por chave; a chave privada fica no computador do responsável e nunca entra no repositório;
+- todo comando `ssh` é confirmado pelo responsável (regra "ask" do `.claude/settings.json`);
+- comandos com `sudo` são executados pelo responsável, que digita a senha; o Claude Code não recebe, não guarda nem automatiza a senha;
+- primeiro só leitura; alteração só do roteiro aprovado da tarefa, um comando por vez;
+- em homologação, vale o roteiro aprovado; em produção, só em janela de manutenção, com autorização explícita e backup comprovado.
+
 ## 8. Comandos do projeto (`.claude/commands/`)
 
 | Comando | Uso |

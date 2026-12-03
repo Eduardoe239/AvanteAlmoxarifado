@@ -49,15 +49,16 @@ Não está na matriz de suporte (ADR-022). Decisão na §4.
 | B. Reinstalar Ubuntu Server 24.04 LTS | Também suportado; família do Mint (mais familiar) | Mesmo cuidado com os arquivos |
 | C. Manter o Mint e desligar a interface | Sem reinstalar | Fora da matriz de suporte; resíduos de desktop; cria uma variante que nenhum cliente terá |
 
-**Decisão do responsável:** ________ · **Data:** ________
+**Decisão do responsável:** ~~opção A — Debian 13 sem interface gráfica · 24/11/2026~~ → revista em **03/12/2026**: opção **C — manter o Linux Mint 22.3 e desligar a interface** (nota na D-23; exceção na ADR-022). Sem reinstalar e sem reparticionar (o layout atual é registrado na §6); interface gráfica desligada na inicialização (`multi-user.target`); `openssh-server` só por chave; MVP de demonstração (`~/almoxarifado-mvp`) e Docker removidos; sem criptografia de disco (ADR-012; termo de risco na R0-04); firewall básico com reversão automática. Os contras da opção C na tabela acima foram aceitos pelo responsável. Roteiro: `ROTEIRO_R0-02.md`.
 
 ## 5. Pendências da R0-02 / R0-04
 
-- [ ] Confirmar se há arquivos no notebook a preservar antes de reinstalar
+- [ ] Confirmar se há arquivos no notebook a preservar
 - [ ] Verificar se a bateria está estufada
 - [ ] BIOS: religamento automático ao voltar a energia (se a opção existir), boot pelo disco, virtualização ativa
 - [ ] `memtest86+` (pelo menos uma passada completa)
-- [ ] Instalar o sistema escolhido, sem interface gráfica, com SSH por chave
+- [ ] Remover o MVP de demonstração e o Docker (confirmar antes de apagar os volumes)
+- [ ] Desligar a interface gráfica na inicialização e instalar o SSH só por chave
 - [ ] Rodar `ops/verificar-hardware.sh` (R0-04) e anexar o relatório: SMART completo, horas de uso do disco, temperatura, TPM
 - [ ] Termo de aceite de risco da criptografia de disco (ADR-012)
 - [ ] Decidir sobre o nobreak
